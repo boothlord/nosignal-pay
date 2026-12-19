@@ -1,0 +1,30 @@
+{
+  "name": "@nosignal/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nosignal/chain": "0.1.0",
+    "@nosignal/offline-commit": "0.1.0",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "buffer": "^6.0.3",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

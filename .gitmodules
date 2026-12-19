@@ -1,0 +1,3 @@
+[submodule "contracts/one-way-channel"]
+	path = contracts/one-way-channel
+	url = https://github.com/stellar-experimental/one-way-channel

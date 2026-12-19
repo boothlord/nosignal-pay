@@ -1,0 +1,28 @@
+{
+  "name": "@nosignal/offline-commit",
+  "version": "0.1.0",
+  "description": "Build, sign, verify and encode one-way-channel vouchers with no network.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:testnet": "NOSIGNAL_TESTNET=1 vitest run test/testnet.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "buffer": "^6.0.3"
+  }
+}

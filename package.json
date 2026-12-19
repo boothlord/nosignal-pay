@@ -1,0 +1,30 @@
+{
+  "name": "nosignal-pay",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "scripts": {
+    "build": "npm run build -w @nosignal/offline-commit -w @nosignal/chain",
+    "dev": "npm run -s build && npm run dev -w @nosignal/web",
+    "build:web": "npm run -s build && npm run build -w @nosignal/web",
+    "preview": "npm run -s build:web && npm run preview -w @nosignal/web",
+    "test": "npm run -s build && npm test -w @nosignal/offline-commit && npm test -w @nosignal/web",
+    "test:testnet": "npm run -s build && npm run test:testnet -w @nosignal/offline-commit",
+    "demo": "npm run -s build && node --experimental-strip-types --no-warnings scripts/demo.ts"
+  },
+  "license": "Apache-2.0"
+}
