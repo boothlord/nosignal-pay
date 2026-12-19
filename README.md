@@ -6,6 +6,8 @@ Pay in dollars where the network can't reach. A payment is cryptographically fin
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) (December 2026). Runs on **Stellar testnet** with test dollars only.
 
+**Try it live:** https://boothlord.github.io/nosignal-pay/ (open `#/vendor` on one phone and `#/buyer` on another; nothing to install).
+
 ## The problem
 
 Payments fail exactly where crowds and distances are largest: stadiums and festivals with saturated cell networks, ferries, flights and long-distance trains, rural markets, and disaster zones. Card terminals do have an offline mode ("store and forward"), but it **shifts the risk to the merchant**: if the card is declined when the terminal reconnects, the merchant has already handed over the goods and loses the money.
@@ -58,7 +60,7 @@ It checks every balance and exits with an error if anything is off. Each run pri
 
 ### `npm run dev` (web app, two roles)
 
-Open **two browser tabs**: `http://localhost:5173/#/vendor` and `http://localhost:5173/#/buyer`. Each role has its own PIN-encrypted storage, so both can run side by side in one browser.
+Open **two browser tabs** (or two phones on the live site): `http://localhost:5173/#/vendor` and `http://localhost:5173/#/buyer`. Each role has its own PIN-encrypted storage, so both can run side by side in one browser.
 
 1. **Vendor tab:** create a PIN (6+ digits), then *Create testnet account*. Under *My vendor code*, press **QR** or **Copy**.
 2. **Buyer tab:** create a PIN, *Create testnet account* (you get 100 test dollars), paste the vendor code into *Open a tab* and open a $20 tab.
@@ -66,7 +68,7 @@ Open **two browser tabs**: `http://localhost:5173/#/vendor` and `http://localhos
 4. **Go offline** (DevTools → Network → Offline, or airplane mode on phones). Buyer: **Pay** → amount → **Show QR**. Vendor: scan it, or paste the code (a laptop can't scan its own screen). The vendor sees **Received** with the amount.
 5. **Go back online.** The vendor app collects automatically (*Collect automatically when back online*) and links the `settle` transaction on Stellar Lab.
 
-Camera scanning needs HTTPS or `localhost`. To try with phones, serve the production build over HTTPS (`npm run build:web`, then any static HTTPS host for `apps/web/dist`). The app is a PWA: after the first visit it opens with no network.
+Camera scanning needs HTTPS or `localhost`, so to try with phones use the live site above. It is deployed from `main` by `.github/workflows/pages.yml`, which runs the tests first. The app is a PWA: after the first visit it opens with no network.
 
 ## Aid Mode
 

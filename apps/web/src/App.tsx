@@ -44,7 +44,7 @@ export function App() {
       <FxContext.Provider value={{ currency: settings.currency, rate }}>
         <header className="top">
           <a href="#/" className="brand" aria-label="NoSignal Pay">
-            <img src="/icon.svg" alt="" width={28} height={28} />
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={28} height={28} />
             <span className="name">NoSignal Pay</span>
           </a>
           <nav className="seg">
