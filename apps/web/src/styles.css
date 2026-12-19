@@ -172,6 +172,8 @@ label.check input { width: 20px; height: 20px; min-height: 0; accent-color: var(
 .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .rows > li { padding: 0.85rem 0; border-top: 1px dashed var(--rule); display: flex; flex-direction: column; gap: 0.6rem; }
 .rows > li:first-child { border-top: none; padding-top: 0.2rem; }
+.rows > li:last-child { padding-bottom: 0; }
+.rows:empty { display: none; }
 .rows > li.done { color: var(--muted); }
 .tab-head { display: flex; align-items: flex-start; gap: 0.75rem; }
 .tab-title { display: flex; flex-direction: column; min-width: 0; flex: 1; }
