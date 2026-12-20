@@ -1,4 +1,4 @@
-import { assetOfSac, closeTab, demoAsset, ensureDemoToken, ensureTrustline, fund, labAccount, labTx, settle } from "@nosignal/chain";
+import { assetOfSac, closeTab, demoAsset, ensureDemoToken, ensureTrustline, fund, explorerAccount, explorerTx, settle } from "@nosignal/chain";
 import {
   DEFAULT_MIN_REFUND_WAITING_PERIOD,
   VoucherFormatError,
@@ -281,7 +281,7 @@ export function VendorScreen({ session, online }: { session: VaultSession<Vendor
               <input value={data.name} maxLength={40} onChange={(e) => update((d) => ({ ...d, name: e.target.value }))} />
             </label>
             <div className="kv">
-              <a href={labAccount(keypair.publicKey())} target="_blank" rel="noreferrer" className="mono small">
+              <a href={explorerAccount(keypair.publicKey())} target="_blank" rel="noreferrer" className="mono small">
                 {short(keypair.publicKey())} <Icon name="external" size={12} />
               </a>
               <div className="row">
@@ -390,10 +390,10 @@ function VendorTabRow({
                 <span className="mark" aria-hidden>
                   <Icon name={s.kind === "close" ? "close" : "coins"} size={16} />
                 </span>
-                <a className="what" href={labTx(s.tx)} target="_blank" rel="noreferrer">
+                <a className="what" href={explorerTx(s.tx)} target="_blank" rel="noreferrer">
                   <span>{s.kind === "close" ? t.closed : t.collected}</span>
                   <span className="sub">
-                    {new Date(s.at).toLocaleString()} · {t.viewOnLab}
+                    {new Date(s.at).toLocaleString()} · {t.viewOnExplorer}
                   </span>
                 </a>
                 <Money value={s.amount} />

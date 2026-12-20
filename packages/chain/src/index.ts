@@ -21,7 +21,7 @@ import { DEFAULT_MIN_REFUND_WAITING_PERIOD, simulateRead } from "@nosignal/offli
 export interface Chain {
   server: rpc.Server;
   networkPassphrase: string;
-  /** Lab links are only offered for testnet. */
+  /** Explorer links are only offered for testnet. */
   name: "testnet";
 }
 
@@ -31,9 +31,9 @@ export function testnet(rpcUrl: string = TESTNET_RPC_URL): Chain {
   return { server: new rpc.Server(rpcUrl), networkPassphrase: Networks.TESTNET, name: "testnet" };
 }
 
-export const labTx = (h: string) => `https://lab.stellar.org/r/testnet/transaction/${h}`;
-export const labContract = (id: string) => `https://lab.stellar.org/r/testnet/contract/${id}`;
-export const labAccount = (id: string) => `https://lab.stellar.org/r/testnet/account/${id}`;
+export const explorerTx = (h: string) => `https://stellar.expert/explorer/testnet/tx/${h}`;
+export const explorerContract = (id: string) => `https://stellar.expert/explorer/testnet/contract/${id}`;
+export const explorerAccount = (id: string) => `https://stellar.expert/explorer/testnet/account/${id}`;
 
 const i128 = (n: bigint) => nativeToScVal(n, { type: "i128" });
 

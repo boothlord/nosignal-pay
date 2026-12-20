@@ -31,8 +31,8 @@ import {
   closeTab,
   ensureWasm,
   fund,
-  labContract,
-  labTx,
+  explorerContract,
+  explorerTx,
   openTab,
   sendClassic,
   sendSoroban,
@@ -62,7 +62,7 @@ const ok = (t: string) => console.log(`   ${c.green}✓${c.reset} ${t}`);
 const no = (t: string) => console.log(`   ${c.red}✗${c.reset} ${t}`);
 const tx = (label: string, h: string) => {
   proof[label] = h;
-  console.log(`   ${c.dim}${label}: ${labTx(h)}${c.reset}`);
+  console.log(`   ${c.dim}${label}: ${explorerTx(h)}${c.reset}`);
 };
 
 async function main() {
@@ -98,7 +98,7 @@ async function main() {
   });
   const tab = { id: opened.tab, hash: opened.hash };
   ok(`tab ${tab.id}`);
-  info(`${c.dim}${labContract(tab.id)}${c.reset}`);
+  info(`${c.dim}${explorerContract(tab.id)}${c.reset}`);
   tx("open tab", tab.hash);
 
   info("Vendor syncs the tab while online...");

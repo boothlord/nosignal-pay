@@ -7,8 +7,8 @@ import {
   ensureDemoToken,
   ensureTrustline,
   fund,
-  labContract,
-  labTx,
+  explorerContract,
+  explorerTx,
   mintDemo,
   openTab,
   settle,
@@ -336,7 +336,7 @@ export function TryScreen({ online }: { online: boolean }) {
                 <Money value={DEPOSIT - data!.buyerHighest} big />
                 <span className="faint small">
                   {t.tryOf} ${dollars(DEPOSIT)} ·{" "}
-                  <a href={labContract(data!.tab!)} target="_blank" rel="noreferrer">
+                  <a href={explorerContract(data!.tab!)} target="_blank" rel="noreferrer">
                     {t.tryTabOnChain}
                   </a>
                 </span>
@@ -419,12 +419,12 @@ export function TryScreen({ online }: { online: boolean }) {
                       <span className="mark" aria-hidden>
                         <Icon name="check" size={16} />
                       </span>
-                      <a className="what" href={labTx(s.tx)} target="_blank" rel="noreferrer">
+                      <a className="what" href={explorerTx(s.tx)} target="_blank" rel="noreferrer">
                         <span>
                           {t.collected} ${dollars(s.amount)}
                         </span>
                         <span className="sub">
-                          {t.tryOpenLab} <Icon name="external" size={12} />
+                          {t.tryOpenExplorer} <Icon name="external" size={12} />
                         </span>
                       </a>
                       <span className="faint small">{new Date(s.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
@@ -470,7 +470,7 @@ export function TryScreen({ online }: { online: boolean }) {
           <section className="try-foot muted small">
             <p>
               {t.tryHonest}{" "}
-              <a href={labTx(data!.openTx!)} target="_blank" rel="noreferrer">
+              <a href={explorerTx(data!.openTx!)} target="_blank" rel="noreferrer">
                 {t.tryOpenTx}
               </a>
             </p>

@@ -2,8 +2,8 @@ import {
   closeStart,
   ensureDemoToken,
   fund,
-  labAccount,
-  labTx,
+  explorerAccount,
+  explorerTx,
   mintDemo,
   openTab,
   tokenBalance,
@@ -187,7 +187,7 @@ export function BuyerScreen({ session, online }: { session: VaultSession<BuyerDa
               </div>
               <div>
                 <span className="muted small">{t.account}</span>
-                <a href={labAccount(keypair.publicKey())} target="_blank" rel="noreferrer" className="mono">
+                <a href={explorerAccount(keypair.publicKey())} target="_blank" rel="noreferrer" className="mono">
                   {short(keypair.publicKey())}
                 </a>
               </div>
@@ -255,9 +255,9 @@ export function BuyerScreen({ session, online }: { session: VaultSession<BuyerDa
                   <span className="mark neutral" aria-hidden>
                     <Icon name="gift" size={16} />
                   </span>
-                  <a className="what" href={labTx(c.openedTx)} target="_blank" rel="noreferrer">
+                  <a className="what" href={explorerTx(c.openedTx)} target="_blank" rel="noreferrer">
                     <span>{c.label || short(c.vendor)}</span>
-                    <span className="sub">{new Date(c.openedAt).toLocaleDateString()} · {t.viewOnLab}</span>
+                    <span className="sub">{new Date(c.openedAt).toLocaleDateString()} · {t.viewOnExplorer}</span>
                   </a>
                   <Money value={c.deposit} />
                 </li>
@@ -399,8 +399,8 @@ function TabRow({
           </div>
         )}
         {tab.openedTx && (
-          <a href={labTx(tab.openedTx)} target="_blank" rel="noreferrer" className="small">
-            {t.viewOnLab} <Icon name="external" size={12} />
+          <a href={explorerTx(tab.openedTx)} target="_blank" rel="noreferrer" className="small">
+            {t.viewOnExplorer} <Icon name="external" size={12} />
           </a>
         )}
       </details>

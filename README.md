@@ -66,7 +66,7 @@ npm test            # 51 unit and property tests, no network
 3. **Back online:** the vendor settles once and receives 12 TUSDC.
 4. The buyer starts closing the tab; after re-syncing the vendor refuses new vouchers, then closes the tab, which refunds the remaining 8 TUSDC to the buyer.
 
-It checks every balance and exits with an error if anything is off. Each run prints Stellar Lab links and writes its contract IDs and transaction hashes to `scripts/out/`.
+It checks every balance and exits with an error if anything is off. Each run prints StellarExpert links and writes its contract IDs and transaction hashes to `scripts/out/`.
 
 ### `npm run dev` (web app, two roles)
 
@@ -76,7 +76,7 @@ Open **two browser tabs** (or two phones on the live site): `http://localhost:51
 2. **Buyer tab:** create a PIN, *Create testnet account* (you get 100 test dollars), paste the vendor code into *Open a tab* and open a $20 tab.
 3. Optional: *Share tab* on the buyer side and paste that code on the vendor side, so the vendor knows the tab before going offline. (Otherwise the vendor loads it automatically on the first payment it sees while online.)
 4. **Go offline** (DevTools → Network → Offline, or airplane mode on phones). Buyer: **Pay** → amount → **Show QR**. Vendor: scan it, or paste the code (a laptop can't scan its own screen). The vendor sees **Received** with the amount.
-5. **Go back online.** The vendor app collects automatically (*Collect automatically when back online*) and links the `settle` transaction on Stellar Lab.
+5. **Go back online.** The vendor app collects automatically (*Collect automatically when back online*) and links the `settle` transaction on StellarExpert.
 
 Camera scanning needs HTTPS or `localhost`, so to try with phones use the live site above. It is deployed from `main` by `.github/workflows/pages.yml`, which runs the tests first. The app is a PWA: after the first visit it opens with no network.
 
@@ -86,17 +86,17 @@ A funder (an NGO, a family member abroad) opens a tab **for someone else**: the 
 
 ## On-chain proof (testnet)
 
-| What | Contract or transaction (opens Stellar Lab) |
+| What | Contract or transaction (opens StellarExpert) |
 |---|---|
-| First tab, deployed from the CLI (day 1) | [`CCHNMVXLF5GSY55G2PMHRGAZ5MD7ROJ4RGJRRTJCRG3TFZC62RXO3HVQ`](https://lab.stellar.org/r/testnet/contract/CCHNMVXLF5GSY55G2PMHRGAZ5MD7ROJ4RGJRRTJCRG3TFZC62RXO3HVQ) |
-| `settle` of a voucher built offline (3.50) | [`a2350800…6798`](https://lab.stellar.org/r/testnet/transaction/a2350800ff0a5bae31233460a10241e62d3691fa1628d3ecaf9ddf5244e06798) |
-| `npm run demo` tab | [`CAOWXRJABZ6F7QJWBORCDGBMA7HHSYJRJD2QBVOJP5Q2QOAIKHSVCP7I`](https://lab.stellar.org/r/testnet/contract/CAOWXRJABZ6F7QJWBORCDGBMA7HHSYJRJD2QBVOJP5Q2QOAIKHSVCP7I) |
-| … open / settle 12.00 / close_start / close | [`7800680c…6164`](https://lab.stellar.org/r/testnet/transaction/7800680c1d3159ca60eca22406bd156f75f1db2a58ca7290058eae459f7a6164) / [`8754cf22…c4b2`](https://lab.stellar.org/r/testnet/transaction/8754cf2229b1ca2f160f0ffb8c4b17dbd105a9a365417db8029a24e5cdd1c4b2) / [`137e21e5…8c1c`](https://lab.stellar.org/r/testnet/transaction/137e21e5a20ac209b1512672cb60b87d0856e985ae90b458942b5dd053178c1c) / [`5be18c6d…f18b`](https://lab.stellar.org/r/testnet/transaction/5be18c6db7034ae7a47be43ed42e92f315ac2161fba5dfbf7669d05f0917f18b) |
-| Tab opened from the web app | [`CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK`](https://lab.stellar.org/r/testnet/contract/CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK) |
-| … automatic `settle` of two offline payments (7.25) when the vendor app came back online | [`6d005c80…70f4`](https://lab.stellar.org/r/testnet/transaction/6d005c804a955831de9cc968b9fff424ba227fdcac35ec875e3ed9e1e90570f4) |
-| One-screen trial (`#/try`): `settle` of 4.50 + 2.75 accepted with *No signal* on | [`1e8bc5aa…ed88`](https://lab.stellar.org/r/testnet/transaction/1e8bc5aa405c67921f96c2eb220a31e717456f5afd8b98bae7990f1d7bfaed88) |
-| Aid Mode spending card (5.00), funded by one account and spent by another | [`CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC`](https://lab.stellar.org/r/testnet/contract/CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC) |
-| … vendor collects (3.00, then 1.50, then 0.50) | [`32120371…a0cf`](https://lab.stellar.org/r/testnet/transaction/32120371000f6000ac6e9b1acfd60f3bec20c6851cb267df1dd39dc66ef0a0cf) / [`e2919e66…037a`](https://lab.stellar.org/r/testnet/transaction/e2919e66faac500be873af8540b9572a3991dc3af0f65ba0bc2032d5df3f037a) / [`5e655fe7…bca1`](https://lab.stellar.org/r/testnet/transaction/5e655fe7f50b4ec0f2bc829c17bd4c04ab09b299b154f92da3396fa5153fbca1) |
+| First tab, deployed from the CLI (day 1) | [`CCHNMVXLF5GSY55G2PMHRGAZ5MD7ROJ4RGJRRTJCRG3TFZC62RXO3HVQ`](https://stellar.expert/explorer/testnet/contract/CCHNMVXLF5GSY55G2PMHRGAZ5MD7ROJ4RGJRRTJCRG3TFZC62RXO3HVQ) |
+| `settle` of a voucher built offline (3.50) | [`a2350800…6798`](https://stellar.expert/explorer/testnet/tx/a2350800ff0a5bae31233460a10241e62d3691fa1628d3ecaf9ddf5244e06798) |
+| `npm run demo` tab | [`CAOWXRJABZ6F7QJWBORCDGBMA7HHSYJRJD2QBVOJP5Q2QOAIKHSVCP7I`](https://stellar.expert/explorer/testnet/contract/CAOWXRJABZ6F7QJWBORCDGBMA7HHSYJRJD2QBVOJP5Q2QOAIKHSVCP7I) |
+| … open / settle 12.00 / close_start / close | [`7800680c…6164`](https://stellar.expert/explorer/testnet/tx/7800680c1d3159ca60eca22406bd156f75f1db2a58ca7290058eae459f7a6164) / [`8754cf22…c4b2`](https://stellar.expert/explorer/testnet/tx/8754cf2229b1ca2f160f0ffb8c4b17dbd105a9a365417db8029a24e5cdd1c4b2) / [`137e21e5…8c1c`](https://stellar.expert/explorer/testnet/tx/137e21e5a20ac209b1512672cb60b87d0856e985ae90b458942b5dd053178c1c) / [`5be18c6d…f18b`](https://stellar.expert/explorer/testnet/tx/5be18c6db7034ae7a47be43ed42e92f315ac2161fba5dfbf7669d05f0917f18b) |
+| Tab opened from the web app | [`CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK`](https://stellar.expert/explorer/testnet/contract/CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK) |
+| … automatic `settle` of two offline payments (7.25) when the vendor app came back online | [`6d005c80…70f4`](https://stellar.expert/explorer/testnet/tx/6d005c804a955831de9cc968b9fff424ba227fdcac35ec875e3ed9e1e90570f4) |
+| One-screen trial (`#/try`): `settle` of 4.50 + 2.75 accepted with *No signal* on | [`1e8bc5aa…ed88`](https://stellar.expert/explorer/testnet/tx/1e8bc5aa405c67921f96c2eb220a31e717456f5afd8b98bae7990f1d7bfaed88) |
+| Aid Mode spending card (5.00), funded by one account and spent by another | [`CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC`](https://stellar.expert/explorer/testnet/contract/CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC) |
+| … vendor collects (3.00, then 1.50, then 0.50) | [`32120371…a0cf`](https://stellar.expert/explorer/testnet/tx/32120371000f6000ac6e9b1acfd60f3bec20c6851cb267df1dd39dc66ef0a0cf) / [`e2919e66…037a`](https://stellar.expert/explorer/testnet/tx/e2919e66faac500be873af8540b9572a3991dc3af0f65ba0bc2032d5df3f037a) / [`5e655fe7…bca1`](https://stellar.expert/explorer/testnet/tx/5e655fe7f50b4ec0f2bc829c17bd4c04ab09b299b154f92da3396fa5153fbca1) |
 | Channel wasm (SHA-256), as deployed | `aec4018844380c755946487a0b8d25b9665d17373f75a2e5731f1e0d8f7a3565` |
 
 Each `npm run demo` run creates fresh accounts and prints its own links.
