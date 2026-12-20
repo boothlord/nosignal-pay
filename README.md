@@ -6,6 +6,8 @@ Pay in dollars where the network can't reach. The vendor's phone verifies each p
 
 Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) (December 2026). Runs on **Stellar testnet** with test dollars only.
 
+**Demo video (2:27):** https://youtu.be/fb67bT65KD0
+
 **Try it live:** https://boothlord.github.io/nosignal-pay/ (open `#/vendor` on a phone and `#/buyer` on another phone or a laptop, then turn both offline; nothing to install).
 
 **Only one device?** Open [`#/try`](https://boothlord.github.io/nosignal-pay/#/try): a buyer and a vendor side by side with throwaway testnet accounts. Turn on *No signal*, pay, and watch the vendor side accept each code with a counter showing zero network requests; try replaying a code, raising its amount or overspending, and see each one refused; turn the signal back on and the vendor collects on testnet. *No signal* is simulated there; on phones, use airplane mode.
