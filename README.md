@@ -8,6 +8,8 @@ Built for [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hac
 
 **Try it live:** https://boothlord.github.io/nosignal-pay/ (open `#/vendor` on one phone and `#/buyer` on another; nothing to install).
 
+**Only one device?** Open [`#/try`](https://boothlord.github.io/nosignal-pay/#/try): a buyer and a vendor side by side with throwaway testnet accounts. Turn on *No signal*, pay, and watch the vendor side accept each code with a counter showing zero network requests; try replaying a code, raising its amount or overspending, and see each one refused; turn the signal back on and the vendor collects on testnet. *No signal* is simulated there; on phones, use airplane mode.
+
 <p>
   <img src="docs/screenshots/buyer.jpg" alt="Buyer screen: balance and an open tab with a Pay button" width="240">
   <img src="docs/screenshots/pay-slip.jpg" alt="Payment slip: a $0.50 QR code signed on the buyer's phone" width="240">
@@ -92,6 +94,7 @@ A funder (an NGO, a family member abroad) opens a tab **for someone else**: the 
 | … open / settle 12.00 / close_start / close | [`7800680c…6164`](https://lab.stellar.org/r/testnet/transaction/7800680c1d3159ca60eca22406bd156f75f1db2a58ca7290058eae459f7a6164) / [`8754cf22…c4b2`](https://lab.stellar.org/r/testnet/transaction/8754cf2229b1ca2f160f0ffb8c4b17dbd105a9a365417db8029a24e5cdd1c4b2) / [`137e21e5…8c1c`](https://lab.stellar.org/r/testnet/transaction/137e21e5a20ac209b1512672cb60b87d0856e985ae90b458942b5dd053178c1c) / [`5be18c6d…f18b`](https://lab.stellar.org/r/testnet/transaction/5be18c6db7034ae7a47be43ed42e92f315ac2161fba5dfbf7669d05f0917f18b) |
 | Tab opened from the web app | [`CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK`](https://lab.stellar.org/r/testnet/contract/CBX5CYTCOSKN63R4NCV757OWVYUPYTJLEI664EA3B5EWGCQCZKM4KIVK) |
 | … automatic `settle` of two offline payments (7.25) when the vendor app came back online | [`6d005c80…70f4`](https://lab.stellar.org/r/testnet/transaction/6d005c804a955831de9cc968b9fff424ba227fdcac35ec875e3ed9e1e90570f4) |
+| One-screen trial (`#/try`): `settle` of 4.50 + 2.75 accepted with *No signal* on | [`1e8bc5aa…ed88`](https://lab.stellar.org/r/testnet/transaction/1e8bc5aa405c67921f96c2eb220a31e717456f5afd8b98bae7990f1d7bfaed88) |
 | Aid Mode spending card (5.00), funded by one account and spent by another | [`CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC`](https://lab.stellar.org/r/testnet/contract/CB26MALCZNB5HJOAZKWGRYJU63HTMDRLG753LWBFX6YAL6U7SRZNFIZC) |
 | … vendor collects (3.00, then 1.50, then 0.50) | [`32120371…a0cf`](https://lab.stellar.org/r/testnet/transaction/32120371000f6000ac6e9b1acfd60f3bec20c6851cb267df1dd39dc66ef0a0cf) / [`e2919e66…037a`](https://lab.stellar.org/r/testnet/transaction/e2919e66faac500be873af8540b9572a3991dc3af0f65ba0bc2032d5df3f037a) / [`5e655fe7…bca1`](https://lab.stellar.org/r/testnet/transaction/5e655fe7f50b4ec0f2bc829c17bd4c04ab09b299b154f92da3396fa5153fbca1) |
 | Channel wasm (SHA-256), as deployed | `aec4018844380c755946487a0b8d25b9665d17373f75a2e5731f1e0d8f7a3565` |

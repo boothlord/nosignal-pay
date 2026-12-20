@@ -107,7 +107,7 @@ export function useAction() {
       setBusy(null);
     }
   };
-  return { busy, error, run, setError };
+  return { busy, error, run, setError, setBusy };
 }
 
 export function Status({ busy, error }: { busy: string | null; error: string | null }) {

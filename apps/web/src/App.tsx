@@ -7,14 +7,15 @@ import { emptyBuyer, emptyVendor, type BuyerData, type VendorData } from "./lib/
 import { CURRENCIES, useFx, useOnline, useSettings } from "./lib/settings";
 import type { Role, VaultSession } from "./lib/vault";
 import { BuyerScreen } from "./screens/Buyer";
+import { TryScreen } from "./screens/Try";
 import { VendorScreen } from "./screens/Vendor";
 
-function useHashRole(): Role | null {
+function useHashRole(): Role | "try" | null {
   const hash = useSyncExternalStore(
     (cb) => (window.addEventListener("hashchange", cb), () => window.removeEventListener("hashchange", cb)),
     () => location.hash,
   );
-  return hash === "#/buyer" ? "buyer" : hash === "#/vendor" ? "vendor" : null;
+  return hash === "#/buyer" ? "buyer" : hash === "#/vendor" ? "vendor" : hash === "#/try" ? "try" : null;
 }
 
 export function App() {
@@ -54,14 +55,17 @@ export function App() {
             <a href="#/vendor" className={role === "vendor" ? "active" : ""}>
               {t.vendor}
             </a>
+            <a href="#/try" className={role === "try" ? "active" : ""}>
+              {t.tryNav}
+            </a>
           </nav>
           <span className={online ? "net ok" : "net off"} data-testid="network">
             <span className="dot" aria-hidden />
             {online ? t.online : t.offline}
           </span>
         </header>
-        <main>
-          {role === null ? <Landing /> : <RoleGate key={role} role={role} online={online} />}
+        <main className={role === "try" ? "wide" : undefined}>
+          {role === null ? <Landing /> : role === "try" ? <TryScreen online={online} /> : <RoleGate key={role} role={role} online={online} />}
           <details className="card">
             <summary>
               <Icon name="settings" size={18} />
@@ -133,6 +137,9 @@ function Landing() {
           <span>{t.vendorHint}</span>
         </a>
       </div>
+      <p className="try-callout">
+        {t.tryCallout} <a href="#/try">{t.tryCalloutLink}</a>
+      </p>
       <section aria-labelledby="how">
         <h2 id="how" style={{ marginBottom: "0.5rem" }}>{t.howItWorks}</h2>
         <ol className="flow">

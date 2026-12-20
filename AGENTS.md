@@ -10,7 +10,7 @@ Requirements: Node.js 22.12+ and network access to Stellar testnet (`https://sor
 npm install
 npm run demo   # end-to-end on testnet; exits non-zero if any balance or check is wrong
 npm test       # offline unit and property tests
-npm run dev    # web app on http://localhost:5173 (#/buyer and #/vendor)
+npm run dev    # web app on http://localhost:5173 (#/buyer, #/vendor, #/try)
 ```
 
 Optional environment variables:
@@ -36,5 +36,6 @@ Optional environment variables:
 ## What is mocked or simplified
 
 - `TUSDC` is a public testnet faucet token whose issuer key is derived from a fixed string; anyone can mint it.
+- `#/try` simulates "no signal" in the page (it simply makes no network calls and counts any that happen); it keeps throwaway testnet keys unencrypted in `localStorage` under `nsp-try-v1`.
 - Exchange rates come from `open.er-api.com` and are display-only.
 - PIN encryption protects keys at rest only lightly (see README, Security notes).
