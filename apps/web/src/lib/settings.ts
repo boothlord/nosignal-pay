@@ -40,24 +40,32 @@ export const CURRENCIES = ["USD", "EUR", "GBP", "NGN", "KES", "BRL", "MXN", "ARS
 interface FxCache {
   /** Units of each currency per 1 USD. */
   rates: Record<string, number>;
+  /** When the source last updated these rates (shown to the user). */
   at: number;
+  /** When this device fetched them (decides staleness). */
+  fetchedAt?: number;
 }
+
+const FX_MAX_AGE = 6 * 3600_000;
 
 /**
  * USD exchange rates, cached for offline use. Test dollars are treated as
- * USD-pegged. Fetched from a free public endpoint; no user data is sent.
+ * USD-pegged. Fetched from a free public endpoint, only when the user picked a
+ * currency other than USD, at most once every 6 hours; no user data is sent.
  */
-export function useFx(online: boolean): FxCache | null {
+export function useFx(online: boolean, currency: string): FxCache | null {
   const [fx, setFx] = useState<FxCache | null>(() => JSON.parse(localStorage.getItem(FX_KEY) ?? "null"));
+  const wanted = !!currency && currency !== "USD";
   useEffect(() => {
-    if (!online) return;
-    if (fx && Date.now() - fx.at < 6 * 3600_000) return;
+    if (!online || !wanted) return;
+    const cached = JSON.parse(localStorage.getItem(FX_KEY) ?? "null") as FxCache | null;
+    if (cached?.fetchedAt && Date.now() - cached.fetchedAt < FX_MAX_AGE) return;
     let cancelled = false;
     fetch("https://open.er-api.com/v6/latest/USD")
       .then((r) => r.json())
       .then((j: { result?: string; rates?: Record<string, number>; time_last_update_unix?: number }) => {
         if (cancelled || j.result !== "success" || !j.rates) return;
-        const next = { rates: j.rates, at: (j.time_last_update_unix ?? Date.now() / 1000) * 1000 };
+        const next = { rates: j.rates, at: (j.time_last_update_unix ?? Date.now() / 1000) * 1000, fetchedAt: Date.now() };
         localStorage.setItem(FX_KEY, JSON.stringify(next));
         setFx(next);
       })
@@ -65,7 +73,8 @@ export function useFx(online: boolean): FxCache | null {
     return () => {
       cancelled = true;
     };
-  }, [online, fx]);
+    // Runs only when connectivity or the chosen currency changes, never because fx itself changed.
+  }, [online, wanted]);
   return fx;
 }
 

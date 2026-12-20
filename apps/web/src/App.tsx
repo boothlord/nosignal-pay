@@ -21,7 +21,7 @@ function useHashRole(): Role | "try" | null {
 export function App() {
   const [settings, setSettings] = useSettings();
   const online = useOnline();
-  const fx = useFx(online);
+  const fx = useFx(online, settings.currency);
   const role = useHashRole();
   const t = LANGUAGES[settings.lang];
   const rate = settings.currency && fx ? (fx.rates[settings.currency] ?? null) : null;
